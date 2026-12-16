@@ -1,0 +1,49 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  background:
+    radial-gradient(1200px 640px at -10% -20%, rgba(243, 221, 176, 0.95), transparent 56%),
+    radial-gradient(900px 520px at 110% -8%, rgba(213, 235, 228, 0.98), transparent 52%),
+    radial-gradient(780px 480px at 88% 112%, rgba(227, 155, 114, 0.2), transparent 48%),
+    var(--paper);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--peach);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

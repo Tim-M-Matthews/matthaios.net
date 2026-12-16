@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { clips } from "../data/clips";
+---
+
+<Layout title="Gentle">
+  <main id="main">
+    <section class="library" id="library" aria-label="Clips">
+      <p class="mark">Gentle</p>
+      <h1>Clips</h1>
+
+      <ul class="clips">
+        {
+          clips.map((clip) => (
+            <li>
+              <button
+                type="button"
+                data-clip
+                data-kind={clip.kind}
+                data-src={clip.src}
+                data-title={clip.title}
+                aria-expanded="false"
+                aria-controls="player"
+              >
+                <span class="clip-title">{clip.title}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="player" id="player" hidden>
+        <div class="stage" id="stage" hidden>
+          <video id="video" playsinline hidden></video>
+          <p id="status" class="status" hidden></p>
+        </div>
+
+        <div class="controls" id="controls">
+          <button type="button" class="play" id="play" aria-pressed="false">
+            Play
+          </button>
+          <div class="timeline">
+            <span id="elapsed">0:00</span>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              aria-label="Seek"
+            />
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import "../scripts/player";
+</script>
